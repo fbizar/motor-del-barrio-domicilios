@@ -1,3 +1,10 @@
+const readline = require('readline');
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
 
 let normalizar = (texto) => texto.trim().toLowerCase();
 
@@ -6,7 +13,7 @@ const WARNING = `          ##### WARNING #######
 
 // ---------- NIVEL 1 · Datos ----------
 
-function mostrarRegistro(registro){
+function mostrarRegistro(registro) {
   if (
     registro === undefined ||
     registro === null ||
@@ -15,7 +22,7 @@ function mostrarRegistro(registro){
     typeof registro.persona !== "string" ||
     typeof registro.valor !== "number" ||
     typeof registro.categoria !== "string"
-  ){
+  ) {
     return WARNING;
   } else {
     return `Domicilio entregado a: ${registro.persona}
@@ -24,8 +31,8 @@ En el barrio: ${registro.categoria}`;
   }
 }
 
-function listarTodo(tabla){
-  if(tabla === undefined || !Array.isArray(tabla) || tabla.length === 0){
+function listarTodo(tabla) {
+  if (tabla === undefined || !Array.isArray(tabla) || tabla.length === 0) {
     return WARNING;
   } else {
     for (const objeto of tabla) {
@@ -36,14 +43,14 @@ function listarTodo(tabla){
 
 // ---------- NIVEL 2 · Reportes ----------
 
-function totalGeneral(tabla){
-  if(tabla === undefined || !Array.isArray(tabla) || tabla.length === 0){
+function totalGeneral(tabla) {
+  if (tabla === undefined || !Array.isArray(tabla) || tabla.length === 0) {
     return WARNING;
   } else {
     let acomulador = 0;
 
-    for (const objeto of tabla){
-      if (objeto === null || typeof objeto.valor !== "number"){
+    for (const objeto of tabla) {
+      if (objeto === null || typeof objeto.valor !== "number") {
         return WARNING;
       }
 
@@ -54,14 +61,14 @@ function totalGeneral(tabla){
   }
 }
 
-function promedio(tabla){
-  if(tabla === undefined || !Array.isArray(tabla) || tabla.length === 0){
+function promedio(tabla) {
+  if (tabla === undefined || !Array.isArray(tabla) || tabla.length === 0) {
     return WARNING;
   } else {
     let acomulador = 0;
 
-    for (const objeto of tabla){
-      if (objeto === null || typeof objeto.valor !== "number"){
+    for (const objeto of tabla) {
+      if (objeto === null || typeof objeto.valor !== "number") {
         return WARNING;
       }
 
@@ -74,20 +81,18 @@ function promedio(tabla){
   }
 }
 
-function registroMayor(tabla){
-  if(tabla === undefined || !Array.isArray(tabla) || tabla.length === 0){
+function registroMayor(tabla) {
+  if (tabla === undefined || !Array.isArray(tabla) || tabla.length === 0) {
     return WARNING;
   } else {
-    let mayor = 0;
     let objetoMayor;
 
-    for (const objeto of tabla){
-      if (objeto === null || typeof objeto.valor !== "number"){
+    for (const objeto of tabla) {
+      if (objeto === null || typeof objeto.valor !== "number") {
         return WARNING;
       }
 
-      if (objeto.valor > mayor){
-        mayor = objeto.valor;
+      if (objeto.valor > (objetoMayor?.valor || 0)) {
         objetoMayor = objeto;
       }
     }
@@ -96,24 +101,24 @@ function registroMayor(tabla){
   }
 }
 
-function filtrarPorCategoria(tabla, categoria){
-  if(
+function filtrarPorCategoria(tabla, categoria) {
+  if (
     tabla === undefined ||
     !Array.isArray(tabla) ||
     tabla.length === 0 ||
     categoria === undefined ||
     typeof categoria !== "string"
-  ){
+  ) {
     return WARNING;
   } else {
     let objetosEncontrados = [];
 
-    for (const objeto of tabla){
-      if (objeto === null || typeof objeto.categoria !== "string"){
+    for (const objeto of tabla) {
+      if (objeto === null || typeof objeto.categoria !== "string") {
         return WARNING;
       }
 
-      if (objeto.categoria.toLowerCase() === categoria.toLowerCase()){
+      if (objeto.categoria.toLowerCase() === categoria.toLowerCase()) {
         objetosEncontrados.push(objeto);
       }
     }
@@ -122,8 +127,8 @@ function filtrarPorCategoria(tabla, categoria){
   }
 }
 
-function totalesPorCategoriaMostrar(tabla){
-  if(tabla === undefined || !Array.isArray(tabla) || tabla.length === 0){
+function totalesPorCategoriaMostrar(tabla) {
+  if (tabla === undefined || !Array.isArray(tabla) || tabla.length === 0) {
     return WARNING;
   } else {
     let totalesCategoria = {};
@@ -133,14 +138,14 @@ function totalesPorCategoriaMostrar(tabla){
         registro === null ||
         typeof registro.categoria !== "string" ||
         typeof registro.valor !== "number"
-      ){
+      ) {
         return WARNING;
       }
 
       const categoria = registro.categoria.trim().toLowerCase();
       const valor = registro.valor;
 
-      if (totalesCategoria[categoria]){
+      if (totalesCategoria.hasOwnProperty(categoria)) {
         totalesCategoria[categoria] += valor;
       } else {
         totalesCategoria[categoria] = valor;
@@ -151,8 +156,8 @@ function totalesPorCategoriaMostrar(tabla){
   }
 }
 
-function totalesPorCategoria(tabla){
-  if(tabla === undefined || !Array.isArray(tabla) || tabla.length === 0){
+function totalesPorCategoria(tabla) {
+  if (tabla === undefined || !Array.isArray(tabla) || tabla.length === 0) {
     return WARNING;
   } else {
     let totalesCategoria = [];
@@ -162,20 +167,20 @@ function totalesPorCategoria(tabla){
         registro === null ||
         typeof registro.categoria !== "string" ||
         typeof registro.valor !== "number"
-      ){
+      ) {
         return WARNING;
       }
 
       let categoriaExiste = false;
 
-      for (const objeto of totalesCategoria){
-        if (registro.categoria.toLowerCase() === objeto.categoria.toLowerCase()){
+      for (const objeto of totalesCategoria) {
+        if (registro.categoria.toLowerCase() === objeto.categoria.toLowerCase()) {
           objeto.total += registro.valor;
           categoriaExiste = true;
         }
       }
 
-      if (!categoriaExiste){
+      if (!categoriaExiste) {
         totalesCategoria.push({
           categoria: registro.categoria,
           total: registro.valor
@@ -189,14 +194,14 @@ function totalesPorCategoria(tabla){
 
 // ---------- NIVEL 3 · Set y Map ----------
 
-function personasUnicas(datos){
-  if(datos === undefined || !Array.isArray(datos) || datos.length === 0){
+function personasUnicas(datos) {
+  if (datos === undefined || !Array.isArray(datos) || datos.length === 0) {
     return WARNING;
   } else {
     const personaUnique = new Set();
 
-    for (const registro of datos){
-      if (registro === null || typeof registro.persona !== "string"){
+    for (const registro of datos) {
+      if (registro === null || typeof registro.persona !== "string") {
         return WARNING;
       }
 
@@ -207,23 +212,23 @@ function personasUnicas(datos){
   }
 }
 
-function recurrentesLento(datos){
-  if(datos === undefined || !Array.isArray(datos) || datos.length === 0){
+function recurrentesLento(datos) {
+  if (datos === undefined || !Array.isArray(datos) || datos.length === 0) {
     return WARNING;
   } else {
     const personasDuplicadas = new Set();
 
-    for (const registro of datos){
-      if (registro === null || typeof registro.persona !== "string"){
+    for (const registro of datos) {
+      if (registro === null || typeof registro.persona !== "string") {
         return WARNING;
       }
     }
 
-    for (let i = 0; i < datos.length; i++){
+    for (let i = 0; i < datos.length; i++) {
       for (let j = 0; j < datos.length; j++) {
         if (i === j) continue;
 
-        if (normalizar(datos[j].persona) === normalizar(datos[i].persona)){
+        if (normalizar(datos[j].persona) === normalizar(datos[i].persona)) {
           personasDuplicadas.add(datos[i].persona);
         }
       }
@@ -233,19 +238,19 @@ function recurrentesLento(datos){
   }
 }
 
-function recurrentesRapido(datos){
-  if(datos === undefined || !Array.isArray(datos) || datos.length === 0){
+function recurrentesRapido(datos) {
+  if (datos === undefined || !Array.isArray(datos) || datos.length === 0) {
     return WARNING;
   } else {
     const personas = new Set();
     const personasRepetidas = new Set();
 
-    for (const registro of datos){
-      if (registro === null || typeof registro.persona !== "string"){
+    for (const registro of datos) {
+      if (registro === null || typeof registro.persona !== "string") {
         return WARNING;
       }
 
-      if(!personas.has(registro.persona)){
+      if (!personas.has(registro.persona)) {
         personas.add(registro.persona);
       } else {
         personasRepetidas.add(registro.persona);
@@ -256,15 +261,15 @@ function recurrentesRapido(datos){
   }
 }
 
-function categoriaEstrella(datos){
-  if(datos === undefined || !Array.isArray(datos) || datos.length === 0){
+function categoriaEstrella(datos) {
+  if (datos === undefined || !Array.isArray(datos) || datos.length === 0) {
     return WARNING;
   } else {
     const conteoPorCategoria = new Map();
     let claveMejor;
 
-    for (const registro of datos){
-      if (registro === null || typeof registro.categoria !== "string"){
+    for (const registro of datos) {
+      if (registro === null || typeof registro.categoria !== "string") {
         return WARNING;
       }
 
@@ -274,7 +279,7 @@ function categoriaEstrella(datos){
       if (
         conteoPorCategoria[registro.categoria] >
         (!claveMejor ? 0 : conteoPorCategoria[claveMejor])
-      ){
+      ) {
         claveMejor = registro.categoria;
       }
     }
@@ -286,18 +291,18 @@ function categoriaEstrella(datos){
   }
 }
 
-function parQueSuma(datos, objetivo){
-  if(
+function parQueSuma(datos, objetivo) {
+  if (
     datos === undefined ||
     !Array.isArray(datos) ||
     datos.length === 0 ||
     objetivo === undefined ||
     typeof objetivo !== "number"
-  ){
+  ) {
     return WARNING;
   } else {
-    for (const registro of datos){
-      if (registro === null || typeof registro.valor !== "number"){
+    for (const registro of datos) {
+      if (registro === null || typeof registro.valor !== "number") {
         return WARNING;
       }
     }
@@ -310,7 +315,7 @@ function parQueSuma(datos, objetivo){
 
         if (i === j) continue;
 
-        if ((registroi.valor + registroj.valor) === objetivo){
+        if ((registroi.valor + registroj.valor) === objetivo) {
           return [registroi, registroj];
         }
       }
@@ -324,14 +329,14 @@ function parQueSuma(datos, objetivo){
 
 const colaDeAtencion = [];
 
-function llegar(persona){
-  if(
+function llegar(persona) {
+  if (
     persona === undefined ||
     persona === null ||
     typeof persona !== "object" ||
     Array.isArray(persona) ||
     typeof persona.nombre !== "string"
-  ){
+  ) {
     return WARNING;
   } else {
     colaDeAtencion.push(persona);
@@ -339,8 +344,8 @@ function llegar(persona){
   }
 }
 
-function atender(){
-  if (colaDeAtencion.length === 0){
+function atender() {
+  if (colaDeAtencion.length === 0) {
     return null;
   }
 
@@ -349,8 +354,8 @@ function atender(){
 
 const historial = [];
 
-function agregarRegistro(datos, registro){
-  if(
+function agregarRegistro(datos, registro) {
+  if (
     datos === undefined ||
     !Array.isArray(datos) ||
     datos.length === 0 ||
@@ -361,7 +366,7 @@ function agregarRegistro(datos, registro){
     typeof registro.persona !== "string" ||
     typeof registro.valor !== "number" ||
     typeof registro.categoria !== "string"
-  ){
+  ) {
     return WARNING;
   } else {
     datos.push(registro);
@@ -370,11 +375,11 @@ function agregarRegistro(datos, registro){
   }
 }
 
-function deshacer(datos){
-  if(datos === undefined || !Array.isArray(datos) || datos.length === 0){
+function deshacer(datos) {
+  if (datos === undefined || !Array.isArray(datos) || datos.length === 0) {
     return WARNING;
   } else {
-    if (historial.length === 0){
+    if (historial.length === 0) {
       return null;
     }
 
@@ -607,99 +612,148 @@ const domiciliosMedellin = [
 ];
 
 // ---------- ZONA DE PRUEBAS ----------
-// console.log("---------- IMPRIMIR REGISTROS ----------");
-// console.table(domiciliosMedellin);
-// console.log("");
-// // Nivel 1:
-// //console.table(domiciliosMedellin);
-// console.log("---------- LISTAR TODO ----------");
-// console.log(listarTodo());
-// console.log("");
+// Nivel 1:
+function ejecutarPrimerNivel() {
+  console.log("---------- IMPRIMIR REGISTROS ----------");
+  console.table(domiciliosMedellin);
+  console.log("");
+  console.table(domiciliosMedellin);
 
-// // Nivel 2:
-// // Total general
-// console.log("---------- TOTAL GENERAL ----------");
-// console.log(`El total general es de: \n $${totalGeneral(domiciliosMedellin)}`);
-// console.log("");
+  console.log("---------- LISTAR TODO ----------");
+  console.log(listarTodo(domiciliosMedellin));
+  console.log("");
+}
 
-// Promedio
-// console.log("---------- PROMEDIO ----------");
-// let promedioValores  = promedio([]);
-// console.log("El promedio de la variable valor es : \n" + promedioValores);
-// console.log("");
+// Nivel 2:
+function ejecutarSegundoNivel() {
+  // Total general
+  console.log("---------- TOTAL GENERAL ----------");
+  console.log(`El total general es de: \n $${totalGeneral(domiciliosMedellin)}`);
+  console.log("");
 
-// Registro mayor
-// let objetoMayor = registroMayor("lola");
-// console.log("---------- REGISTRO MAYOR ----------");
-// console.table(objetoMayor);
-// console.log("");
+  // Promedio
+  console.log("---------- PROMEDIO ----------");
+  let promedioValores = promedio(domiciliosMedellin);
+  console.log("El promedio de la variable valor es : \n" + promedioValores);
+  console.log("");
 
-// // Lista de registros filtrados
-// console.log("---------- REGISTROS FILTRADOS POR CATEGORIA ----------");
-// console.table(filtrarPorCategoria(domiciliosMedellin,"Las brisas"));
-// console.log("");
+  //Registro mayor
+  let objetoMayor = registroMayor(domiciliosMedellin);
+  console.log("---------- REGISTRO MAYOR ----------");
+  console.table(objetoMayor);
+  console.log("");
 
-// Totales por categoría
-// console.log("---------- TOTALES POR CATEGORIA ----------");
-// console.table(totalesPorCategoria("LA"));
-// console.log("");
+  // Lista de registros filtrados
+  console.log("---------- REGISTROS FILTRADOS POR CATEGORIA ----------");
+  console.table(filtrarPorCategoria(domiciliosMedellin, "Las brisas"));
+  console.log("");
 
-// // Nivel 3:
-// Personas únicas
-// console.log(personasUnicas(domiciliosMedellin).size);
+  // Totales por categoría
+  console.log("---------- TOTALES POR CATEGORIA ----------");
+  console.table(totalesPorCategoriaMostrar(domiciliosMedellin));
+  console.log("");
+}
+// Nivel 3:
+function ejecutarTercerNivel() {
+  // Personas únicas
+  console.log("---------- Personas únicas ----------");
+  const arrayPersonas = personasUnicas(domiciliosMedellin);
+  console.log(arrayPersonas);
+  console.log("Total únicas:", arrayPersonas.size);
 
-// //Personas repetidas
-// console.log(recurrentesLento(domiciliosMedellin));
-// console.log(recurrentesRapido(domiciliosMedellin));
+  //Personas repetidas
+  console.log("---------- Personas repetidas ----------");
+  console.log(recurrentesLento(domiciliosMedellin));
+  console.log(recurrentesRapido(domiciliosMedellin));
 
-// //Mejor categoria
-// console.log(categoriaEstrella(domiciliosMedellin));
+  //Mejor categoria
+  console.log("---------- Mejor Categoría ----------");
+  console.log(categoriaEstrella(domiciliosMedellin));
 
-// // Dos registros que sumados dan (objetivo)
-// console.table(parQueSuma(domiciliosMedellin,14200));
+  // Dos registros que sumados dan (objetivo)
+  console.log("---------- Par que suma ----------");
+  console.table(parQueSuma(domiciliosMedellin, 14200));
+}
 
-// //pruebas colas
-// llegar({
-//   nombre : 'julian guanume',
-//   cedula: '1000194376'
-// });
-// llegar({
-//   nombre : 'samuel velez',
-//   cedula: '1000194376'
-// });
-// llegar({
-//   nombre : 'angel bernal',
-//   cedula: '1000194376'
-// });
+function ejecutarCuartoNivel() {
+  //pruebas colas
+  console.log("---------- Colas ----------");
+  llegar({
+    nombre: 'julian guanume',
+    cedula: '1000194376'
+  });
+  llegar({
+    nombre: 'samuel velez',
+    cedula: '1000194376'
+  });
+  llegar({
+    nombre: 'angel bernal',
+    cedula: '1000194376'
+  });
 
-// console.log(llegar({
-//   nombre : 'andres hernandez',
-//   cedula: '1000194376'
-// }));
+  console.log(llegar({
+    nombre: 'andres hernandez',
+    cedula: '1000194376'
+  }));
 
-// let registro = {
-//     persona: "Julian Guanume",
-//     categoria: "Las brisas",
-//     dia: 1,
-//     valor: 9500,
-//     tipoDePago: "Transferencia",
-//     cedula: "1000194376",
-//     fechaDeEntrega: "2026-11-22"
-//   }
+  let registro = {
+    persona: "Julian Guanume",
+    categoria: "Las brisas",
+    dia: 1,
+    valor: 9500,
+    tipoDePago: "Transferencia",
+    cedula: "1000194376",
+    fechaDeEntrega: "2026-11-22"
+  }
 
-// console.log(atender());
-// console.table(agregarRegistro(domiciliosMedellin,registro));
-// registro = {
-//     persona: "valentina Garcia",
-//     categoria: "aranjuez",
-//     dia: 1,
-//     valor: 9500,
-//     tipoDePago: "Transferencia",
-//     cedula: "1000194376",
-//     fechaDeEntrega: "2026-11-23"
-//   };
+  console.log(atender());
+  console.table(agregarRegistro(domiciliosMedellin, registro));
+  registro = {
+    persona: "valentina Garcia",
+    categoria: "aranjuez",
+    dia: 1,
+    valor: 9500,
+    tipoDePago: "Transferencia",
+    cedula: "1000194376",
+    fechaDeEntrega: "2026-11-23"
+  };
 
-// console.table(agregarRegistro(domiciliosMedellin,registro));
-// console.table(deshacer(domiciliosMedellin));
-// console.table(agregarRegistro(domiciliosMedellin,registro));
-// console.table(deshacer(domiciliosMedellin));
+  console.table(agregarRegistro(domiciliosMedellin, registro));
+  console.table(deshacer(domiciliosMedellin));
+  console.table(agregarRegistro(domiciliosMedellin, registro));
+  console.table(deshacer(domiciliosMedellin));
+}
+
+function menuPruebas() {
+  let opcion = "";
+  rl.question('Escribe el número de nivel que deseas imprimir (1-4): (Vacío para todo) ', (entrada) => {
+    opcion = entrada;
+    switch (opcion) {
+      case "1":
+        ejecutarPrimerNivel();
+        break;
+      case "2":
+        ejecutarSegundoNivel();
+        break;
+      case "3":
+        ejecutarTercerNivel();
+        break;
+      case "4":
+        ejecutarCuartoNivel();
+        break;
+
+      case "":
+        ejecutarPrimerNivel();
+        ejecutarSegundoNivel();
+        ejecutarTercerNivel();
+        ejecutarCuartoNivel();
+        break;
+      default:
+        rl.close();
+        break;
+    }
+    menuPruebas();
+  });
+}
+
+menuPruebas();
