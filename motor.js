@@ -271,21 +271,14 @@ function categoriaEstrella(datos) {
         return WARNING;
       }
 
-      conteoPorCategoria[registro.categoria] =
-        (conteoPorCategoria[registro.categoria] || 0) + 1;
+      const conteoActual = conteoPorCategoria.get(registro.categoria);
+      conteoPorCategoria.set(registro.categoria, (conteoActual || 0) + 1);
 
-      if (
-        conteoPorCategoria[registro.categoria] >
-        (!claveMejor ? 0 : conteoPorCategoria[claveMejor])
-      ) {
+      if (conteoActual > (!claveMejor ? 0 : conteoPorCategoria.get(claveMejor))) {
         claveMejor = registro.categoria;
       }
     }
-
-    const mejorCategoria = new Map();
-    mejorCategoria[claveMejor] = conteoPorCategoria[claveMejor];
-
-    return !claveMejor ? null : mejorCategoria;
+    return !claveMejor ? null : new Map([[claveMejor, conteoPorCategoria.get(claveMejor)]]);
   }
 }
 
