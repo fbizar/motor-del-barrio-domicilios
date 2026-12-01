@@ -225,9 +225,7 @@ function recurrentesLento(datos) {
     }
 
     for (let i = 0; i < datos.length; i++) {
-      for (let j = 0; j < datos.length; j++) {
-        if (i === j) continue;
-
+      for (let j = i + 1; j < datos.length; j++) {
         if (normalizar(datos[j].persona) === normalizar(datos[i].persona)) {
           personasDuplicadas.add(datos[i].persona);
         }
