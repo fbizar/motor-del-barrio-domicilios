@@ -304,23 +304,32 @@ function parQueSuma(datos, objetivo) {
         return WARNING;
       }
     }
-
-    for (let i = 0; i < datos.length; i++) {
-      const registroi = datos[i];
-
-      for (let j = 0; j < datos.length; j++) {
-        const registroj = datos[j];
-
-        if (i === j) continue;
-
-        if ((registroi.valor + registroj.valor) === objetivo) {
-          return [registroi, registroj];
-        }
-      }
-    }
-
-    return null;
   }
+
+  // O(n) tiempo y espacio
+  const vistos = new Map();
+  for (const registro of datos) {
+    const falta = objetivo - registro.valor;
+    if (vistos.has(falta)) return [vistos.get(falta), registro]
+
+    vistos.set(registro.valor, registro);
+  }
+
+
+  // O(n²) tiempo, O(1) espacio
+  // for (let i = 0; i < datos.length; i++) {
+  //   const registroi = datos[i];
+
+  //   for (let j = i + 1; j < datos.length; j++) {
+  //     const registroj = datos[j];
+
+  //     if ((registroi.valor + registroj.valor) === objetivo) {
+  //       return [registroi, registroj];
+  //     }
+  //   }
+  // }
+
+  return null;
 }
 
 // ---------- NIVEL 4 · Cola y pila ----------
